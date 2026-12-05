@@ -26,12 +26,21 @@ interface PhoneAuthOptions {
   error: (res: PhoneAuthCallbackResult) => void;
 }
 
+/** 授权页状态回调附加数据（SDK 的 watch 第二参是对象，不是 netType 字符串） */
+interface AuthPageWatchData {
+  requestId?: string;
+  netType?: string;
+  maskPhone?: string[];
+  isChecked?: boolean;
+  isAutoLogin?: boolean;
+}
+
 interface LoginTokenOptions {
   authPageOption: Record<string, unknown>;
   timeout?: number;
   success: (res: PhoneAuthCallbackResult) => void;
   error: (res: PhoneAuthCallbackResult) => void;
-  watch?: (status: number, netType?: string, data?: unknown) => void;
+  watch?: (status: number, data?: AuthPageWatchData | string) => void;
 }
 
 export interface PhoneNumberServerInstance {
@@ -625,9 +634,11 @@ export async function requestSpToken(
         }
       },
       error: (res) => fail(describeLoginTokenError(res)),
-      watch: (status, netType) => {
+      watch: (status, data) => {
         if (status === 1) {
-          // 渲染成功：做样式之外的 DOM 增强，并通知外层让出焦点
+          // 渲染成功：做样式之外的 DOM 增强，并通知外层让出焦点。
+          // SDK 这里传的是 { requestId, netType, ... } 对象，兼容个别版本直接传字符串。
+          const netType = typeof data === 'string' ? data : data?.netType;
           enhanceAuthPage(netType);
           handlers?.onPageShow?.();
         } else if (status === 2) {
