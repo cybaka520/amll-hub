@@ -207,7 +207,7 @@ class PnvsAuthManager @Inject constructor(
 
         // SDK 默认口号是「xx提供认证服务」，这里按网页端文案补齐「本机号码」
         carrierDisplayName(detectedVendor)?.let {
-            builder.setSloganText("$it提供本机号码认证服务")
+            builder.setSloganText("${it}提供本机号码认证服务")
         }
 
         return builder.create()

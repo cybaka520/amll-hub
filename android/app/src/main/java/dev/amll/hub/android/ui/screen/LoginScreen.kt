@@ -240,7 +240,7 @@ private fun OneClickContent(
 
     Spacer(Modifier.height(48.dp))
     Text(
-        carrierDisplayName(state.oneClickVendor)?.let { "$it提供本机号码认证服务" }
+        carrierDisplayName(state.oneClickVendor)?.let { "${it}提供本机号码认证服务" }
             ?: "本机号码认证服务由运营商提供",
         style = Font.micro,
         color = Amll.colors.ink3,
