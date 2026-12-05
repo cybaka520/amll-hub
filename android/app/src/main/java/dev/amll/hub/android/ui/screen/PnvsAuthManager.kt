@@ -49,6 +49,7 @@ class PnvsAuthManager @Inject constructor(
     private var helper: PhoneNumberAuthHelper? = null
     private var configured = false
     private var settled = false
+
     /** 预取号时拿到的运营商（CM/CU/CT），用于授权页口号与站内归属文案 */
     private var detectedVendor: String = ""
 
